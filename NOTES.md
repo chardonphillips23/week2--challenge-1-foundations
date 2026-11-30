@@ -1,6 +1,6 @@
 # Week 2 foundations notes
 
-Project path:
+Project path: ~/codeplatoon/w2-foundations
 Why a harness matters (one sentence):
 Skill name:
 Hook name:
