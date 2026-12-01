@@ -1,13 +1,12 @@
 {
-  "deny-rm": {
+  "hooks": {
     "PreToolUse": [
       {
         "matcher": "run_command",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ./scripts/deny_rm.py",
-            "timeout": 10
+            "command": "./scripts/guard-command.sh"
           }
         ]
       }
