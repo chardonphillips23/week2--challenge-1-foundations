@@ -3,11 +3,11 @@
 ## Skill Run (`env-setup`)
 - **Prompt / command used:** `Use the env-setup skill to check my local environment readiness in this repo.`
 - **Summary of what the agent did:** Checked `/Users/cjphillipspc/codeplatoon/w2-foundations` and git status, checked `python3` and `git` versions, inspected `.env`/`.env.example` presence and ignore status without exposing secret values, and summarized readiness.
-- **Tool call approvals:** [State whether you approved any prompts—e.g., "Approved read/command tool calls prompted by Antigravity."]
+- **Tool call approvals:** Approved the safe read and version-check tool calls prompted by Antigravity during the skill run.
 
 ## Hook Tests (`PreToolUse` on `run_command`)
-- **Denied command attempt:** Tried running a destructive `rm` command via the agent; the hook returned a deny decision (`{"decision":"deny","reason":"Blocked destructive rm command by PreToolUse hook."}`) and prevented execution.
-- **Allowed safe command:** Ran `python3 --version` (or `ls`) through the agent; the hook returned `allow` and the command completed normally.
+- **Denied command attempt:** Tried running `rm -rf /tmp/test` via the agent; the hook returned a deny decision (`{"decision":"deny","reason":"Blocked destructive rm command by PreToolUse hook."}`) and prevented execution.
+- **Allowed safe command:** Ran `python3 --version` through the agent; the hook returned `allow` and the command completed normally.
 - **Dry-run stdin output:**
   - `rm -rf /tmp/test` -> `{"decision":"deny","reason":"Blocked destructive rm command by PreToolUse hook."}`
   - `python3 --version` -> `{"decision":"allow","reason":"Command passed safety check."}`
@@ -26,4 +26,4 @@ Drift: none
 
 Hallucination: none
 
-One fix I would make next time: [Add one concrete improvement, e.g., "Tighten the command matcher so chained commands like 'ls && rm -rf foo' are also caught cleanly."]
+One fix I would make next time: Tighten the command matcher so chained commands or flags like `find ... -delete` are also caught cleanly alongside `rm`.
